@@ -1,4 +1,4 @@
-# 👁️ FocusGuard
+# FocusGuard
 
 **A real-time AI wellness monitor that protects your eyes and posture while you work.**
 
@@ -6,9 +6,9 @@ FocusGuard uses a custom-trained computer vision model to detect when you're sit
 
 ---
 
-## 🎥 Demo
+## Demo
 
-> *(Add your screen recording link here once you have one — YouTube unlisted or Google Drive)*
+> https://drive.google.com/file/d/1ZP2xLqOu5yqDSCaF_SojM7ATCh2ZEcmk/view?usp=sharing
 
 | Safe Distance | Too Close Alert |
 |---|---|
@@ -16,7 +16,7 @@ FocusGuard uses a custom-trained computer vision model to detect when you're sit
 
 ---
 
-## 🧠 What Makes This Project Different
+## What Makes This Project Different
 
 Most "AI projects" just call an LLM API. FocusGuard does real machine learning work:
 
@@ -27,7 +27,7 @@ Most "AI projects" just call an LLM API. FocusGuard does real machine learning w
 
 ---
 
-## 🏗️ How It Works
+## How It Works
 
 ```
 Webcam Frame (30fps)
@@ -59,7 +59,7 @@ The chatbot doesn't just answer generically — it reads your actual current bli
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 **Computer Vision & ML**
 - OpenCV — webcam capture and frame processing
@@ -82,7 +82,7 @@ The chatbot doesn't just answer generically — it reads your actual current bli
 
 ---
 
-## 📊 Model Performance
+## Model Performance
 
 The proximity detection model was trained on a custom dataset of 243 labeled face images across two classes (`normal_distance`, `too_close`):
 
@@ -97,20 +97,20 @@ Despite being trained on one person's face, the model generalizes well across di
 
 ---
 
-## ✨ Features
+## Features
 
-- 📏 **Real-time proximity detection** with confidence scores
-- 👁️ **Blink rate tracking** using Eye Aspect Ratio (EAR)
-- 😴 **Drowsiness detection** when eyes stay closed too long
-- ⏰ **20-20-20 rule break reminders**
-- 📈 **Live distance history chart**
-- 🔔 **Browser desktop notifications**
-- 🤖 **Local AI wellness chatbot** grounded in your real-time health data
-- 🔒 **100% offline** — no data ever leaves your machine
+- **Real-time proximity detection** with confidence scores
+- **Blink rate tracking** using Eye Aspect Ratio (EAR)
+- **Drowsiness detection** when eyes stay closed too long
+- **20-20-20 rule break reminders**
+- **Live distance history chart**
+- **Browser desktop notifications**
+- **Local AI wellness chatbot** grounded in your real-time health data
+- **100% offline** — no data ever leaves your machine
 
 ---
 
-## 🚀 Setup & Installation
+## Setup & Installation
 
 ### Prerequisites
 - Python 3.10+
@@ -155,7 +155,7 @@ Open `frontend/index.html` in your browser.
 
 ---
 
-## 🎯 Training Your Own Proximity Model (Optional)
+## Training Your Own Proximity Model (Optional)
 
 The repo includes a pretrained model, but you can train your own:
 
@@ -175,7 +175,7 @@ python step2_train.py
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 focusguard/
@@ -202,7 +202,7 @@ focusguard/
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 
 - Posture detection using shoulder/neck landmark angles
 - Stress detection via facial expression classification
@@ -212,7 +212,7 @@ focusguard/
 
 ---
 
-## 👤 Author
+## Author
 
 **Akash Salian**
 - LinkedIn: [linkedin.com/in/akash-salian-b14b7a307](https://linkedin.com/in/akash-salian-b14b7a307)
@@ -220,6 +220,6 @@ focusguard/
 
 ---
 
-## 📝 License
+## License
 
 This project is open source and available for learning purposes.
