@@ -1,0 +1,22 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Personal face photos - do not publish
+data/dataset/
+
+# Auto-generated vector database (regenerate with build_index.py)
+backend/rag/chroma_db/
+
+# Auto-downloaded MediaPipe model (downloads on first run)
+backend/face_landmarker.task
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+*.code-workspace

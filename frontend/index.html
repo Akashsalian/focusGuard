@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FocusGuard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <span class="brand-icon">👁</span>
+      <span class="brand-name">FocusGuard</span>
+    </div>
+    <div class="conn-status">
+      <span class="dot" id="dot"></span>
+      <span class="conn-text" id="connText">Connecting...</span>
+    </div>
+  </header>
+
+  <!-- WARNING BANNER -->
+  <div class="banner hidden" id="banner">
+    <span class="banner-icon" id="bannerIcon">⚠️</span>
+    <span class="banner-msg"  id="bannerMsg"></span>
+    <button class="banner-close" onclick="closeBanner()">✕</button>
+  </div>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- LEFT COLUMN: webcam -->
+    <div class="col-left">
+      <div class="cam-box" id="camBox">
+        <img id="camImg" src="http://localhost:8000/video_feed" alt="Webcam"/>
+        <div class="cam-badge" id="camBadge">—</div>
+      </div>
+      <p class="cam-hint">Live camera feed with face tracking</p>
+    </div>
+
+    <!-- RIGHT COLUMN: stats -->
+    <div class="col-right">
+
+      <!-- Distance Card (main focus) -->
+      <div class="card card-distance" id="distanceCard">
+        <div class="card-top">
+          <span class="card-eyebrow">Proximity Detection</span>
+          <span class="conf-pill" id="confPill">—</span>
+        </div>
+        <div class="dist-label" id="distLabel">Waiting...</div>
+        <div class="dist-msg"   id="distMsg">Start the backend to begin monitoring.</div>
+      </div>
+
+      <!-- 3 mini cards -->
+      <div class="mini-grid">
+
+        <div class="card mini">
+          <div class="mini-eyebrow">Blink Rate</div>
+          <div class="mini-value"><span id="blinkVal">—</span><span class="mini-unit">/min</span></div>
+          <div class="mini-note" id="blinkNote">—</div>
+        </div>
+
+        <div class="card mini">
+          <div class="mini-eyebrow">Screen Time</div>
+          <div class="mini-value" id="screenTime">—</div>
+          <div class="mini-note" id="screenNote">—</div>
+        </div>
+
+        <div class="card mini">
+          <div class="mini-eyebrow">Next Break</div>
+          <div class="mini-value" id="nextBreak">—</div>
+          <div class="mini-note" id="breaksNote">—</div>
+        </div>
+
+      </div>
+
+      <!-- Distance chart -->
+      <div class="card chart-card">
+        <div class="chart-title">Distance History <span class="chart-sub">(last 5 min)</span></div>
+        <canvas id="distChart"></canvas>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- CHAT PANEL -->
+  <section class="chat-section">
+    <div class="chat-header">
+      <span class="chat-title">🤖 Wellness Assistant</span>
+      <span class="chat-sub">Powered by Mistral 7B + RAG — runs locally</span>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg assistant" style="color:#dde3ee">
+        Hi! I'm your FocusGuard wellness assistant. Ask me anything about eye strain, stress, posture or healthy work habits. I can see your live session data to give personalized advice.
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" class="chat-input"
+             placeholder="e.g. my eyes are hurting, how to reduce stress..."
+             onkeydown="if(event.key==='Enter') sendChat()"/>
+      <button class="chat-send" onclick="sendChat()">Send</button>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
