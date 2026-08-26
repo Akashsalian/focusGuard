@@ -14,7 +14,6 @@ from sklearn.metrics import (
     confusion_matrix, ConfusionMatrixDisplay
 )
 
-# ── Paths ─────────────────────────────────────────────────────────────────────
 CSV_PATH     = Path(__file__).parent.parent / "data" / "landmarks.csv"
 MODEL_DIR    = Path(__file__).parent / "model"
 MODEL_PATH   = MODEL_DIR / "proximity_model.pkl"
@@ -32,7 +31,6 @@ def main():
         print("  Run step1_collect.py first.")
         return
 
-    # ── Load ──────────────────────────────────────────────────────
     print("\n  Loading data...")
     df = pd.read_csv(CSV_PATH)
     print(f"  Total samples : {len(df)}")
@@ -48,7 +46,6 @@ def main():
     X = df.drop("label", axis=1).values
     y = df["label"].values
 
-    # ── Encode + Scale ────────────────────────────────────────────
     le     = LabelEncoder()
     y_enc  = le.fit_transform(y)
     scaler = StandardScaler()
@@ -56,13 +53,11 @@ def main():
 
     print(f"\n  Labels: {dict(zip(le.classes_, range(len(le.classes_))))}")
 
-    # ── Split ─────────────────────────────────────────────────────
     X_train, X_test, y_train, y_test = train_test_split(
         X_sc, y_enc, test_size=0.2, random_state=42, stratify=y_enc
     )
     print(f"  Train: {len(X_train)}   Test: {len(X_test)}")
 
-    # ── Train ─────────────────────────────────────────────────────
     print("\n  Training Random Forest...")
     model = RandomForestClassifier(
         n_estimators=200,
@@ -73,11 +68,9 @@ def main():
     )
     model.fit(X_train, y_train)
 
-    # ── Cross-validation ──────────────────────────────────────────
     cv_scores = cross_val_score(model, X_sc, y_enc, cv=5)
     print(f"  Cross-val accuracy: {cv_scores.mean():.3f} ± {cv_scores.std():.3f}")
 
-    # ── Evaluate ──────────────────────────────────────────────────
     y_pred = model.predict(X_test)
     acc    = accuracy_score(y_test, y_pred)
     report = classification_report(y_test, y_pred, target_names=le.classes_)
@@ -85,7 +78,6 @@ def main():
     print(f"\n  Test Accuracy: {acc:.4f} ({acc*100:.1f}%)")
     print(f"\n{report}")
 
-    # Confusion matrix
     cm   = confusion_matrix(y_test, y_pred)
     disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=le.classes_)
     disp.plot(cmap="Blues")
@@ -95,7 +87,6 @@ def main():
     plt.savefig(cm_path)
     plt.close()
 
-    # ── Save ──────────────────────────────────────────────────────
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     joblib.dump(model,  MODEL_PATH)
     joblib.dump(scaler, SCALER_PATH)

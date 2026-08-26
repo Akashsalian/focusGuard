@@ -1,19 +1,10 @@
-"""
-FocusGuard — RAG Step 1: Build Vector Index
-=============================================
-Run this ONCE to build the ChromaDB vector database.
-Uses ChromaDB's built-in embeddings — no internet needed.
-
-Run: python rag/build_index.py
-"""
-
 import chromadb
 from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
 from pathlib import Path
 
 KB_DIR     = Path(__file__).parent / "knowledge_base"
 DB_DIR     = Path(__file__).parent / "chroma_db"
-CHUNK_SIZE = 150   # words per chunk
+CHUNK_SIZE = 150
 
 
 def chunk_text(text: str) -> list:
@@ -36,14 +27,12 @@ def build():
 
     client = chromadb.PersistentClient(path=str(DB_DIR))
 
-    # Delete old collection if exists
     try:
         client.delete_collection("focusguard_kb")
         print("  Old index cleared.")
     except Exception:
         pass
 
-    # Use default embedding function (no internet, no external model)
     ef = DefaultEmbeddingFunction()
 
     collection = client.create_collection(

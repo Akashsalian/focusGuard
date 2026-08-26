@@ -1,0 +1,28 @@
+[1mdiff --git a/.gitignore b/.gitignore[m
+[1mindex 33add2f..72be399 100644[m
+[1m--- a/.gitignore[m
+[1m+++ b/.gitignore[m
+[36m@@ -1,22 +1,16 @@[m
+[31m-# Python environment[m
+ .venv/[m
+ venv/[m
+ __pycache__/[m
+ *.pyc[m
+ [m
+[31m-# Personal face photos - do not publish[m
+ data/dataset/[m
+ [m
+[31m-# Auto-generated vector database (regenerate with build_index.py)[m
+ backend/rag/chroma_db/[m
+ [m
+[31m-# Auto-downloaded MediaPipe model (downloads on first run)[m
+ backend/face_landmarker.task[m
+ [m
+[31m-# OS files[m
+ .DS_Store[m
+ Thumbs.db[m
+ [m
+[31m-# IDE[m
+ .vscode/[m
+ *.code-workspace[m
+\ No newline at end of file[m

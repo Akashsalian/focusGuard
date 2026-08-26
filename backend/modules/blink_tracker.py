@@ -1,7 +1,6 @@
 import time
 from collections import deque
 
-# Face Mesh eye landmark indices (same in both old and new API)
 LEFT_EYE  = [362, 385, 387, 263, 373, 380]
 RIGHT_EYE = [33,  160, 158, 133, 153, 144]
 
@@ -31,7 +30,6 @@ class BlinkTracker:
             return {"blinks_per_min": 0, "drowsy": False, "eye_strain": False,
                     "total_blinks": self.total_blinks, "status": "no_face", "message": ""}
 
-        # Support both old (landmark list) and new API (NormalizedLandmark list)
         lms = face_landmarks
 
         ear  = (_ear(lms, LEFT_EYE, fw, fh) + _ear(lms, RIGHT_EYE, fw, fh)) / 2.0

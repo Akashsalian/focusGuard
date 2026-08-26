@@ -1,9 +1,6 @@
-// FocusGuard — main.js
-
 const WS_URL   = "ws://localhost:8000/ws";
 const CHAT_URL = "http://localhost:8000/chat";
 
-// ── Chart ─────────────────────────────────────────────────────────────────────
 const MAX_PTS     = 60;
 const chartLabels = [];
 const chartData   = [];
@@ -53,7 +50,6 @@ function pushChartPoint(label) {
   distChart.update("none");
 }
 
-// ── Banner ────────────────────────────────────────────────────────────────────
 let lastBannerMsg   = "";
 let bannerDismissed = false;
 
@@ -71,7 +67,6 @@ function showBanner(type, msg) {
 function hideBanner() { document.getElementById("banner").classList.add("hidden"); }
 function closeBanner() { bannerDismissed = true; hideBanner(); }
 
-// ── Notifications ─────────────────────────────────────────────────────────────
 function sendNotification(msg) {
   if (!("Notification" in window)) return;
   if (Notification.permission === "granted") {
@@ -89,7 +84,6 @@ window.addEventListener("load", () => {
   }
 });
 
-// ── UI Update ─────────────────────────────────────────────────────────────────
 function updateUI(data) {
   const { proximity, blink, session } = data;
   const label      = proximity?.label ?? "unknown";
@@ -137,7 +131,6 @@ function updateUI(data) {
   pushChartPoint(label);
 }
 
-// ── WebSocket ─────────────────────────────────────────────────────────────────
 let socket     = null;
 let retryTimer = null;
 
@@ -162,7 +155,6 @@ function connect() {
 
 connect();
 
-// ── Chat ──────────────────────────────────────────────────────────────────────
 let chatBusy = false;
 
 function addMsg(text, role) {

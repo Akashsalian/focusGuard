@@ -1,7 +1,7 @@
 import time
 
-BREAK_EVERY   = 20 * 60   # 20 minutes
-LONG_SESSION  = 60 * 60   # 1 hour
+BREAK_EVERY   = 20 * 60
+LONG_SESSION  = 60 * 60
 
 
 def _fmt(sec: float) -> str:

@@ -1,12 +1,3 @@
-"""
-FocusGuard — backend/main.py
-==============================
-FastAPI server. Compatible with mediapipe 0.10.30+
-
-Run: python main.py
-Then open: frontend/index.html
-"""
-
 import cv2
 import sys
 import json
@@ -29,7 +20,6 @@ from rag.chatbot                import chat as rag_chat
 
 import mediapipe as mp
 
-# ── MediaPipe setup ───────────────────────────────────────────────────────────
 def _make_face_mesh_live():
     try:
         BaseOptions           = mp.tasks.BaseOptions
@@ -67,7 +57,6 @@ def _make_face_mesh_live():
 face_mesh, API_MODE = _make_face_mesh_live()
 print(f"MediaPipe mode: {API_MODE}")
 
-# ── App ───────────────────────────────────────────────────────────────────────
 app = FastAPI(title="FocusGuard")
 app.add_middleware(CORSMiddleware, allow_origins=["*"],
                    allow_methods=["*"], allow_headers=["*"])
@@ -143,7 +132,6 @@ def gen_frames():
         yield b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + buf.tobytes() + b"\r\n"
 
 
-# ── Routes ────────────────────────────────────────────────────────────────────
 @app.get("/video_feed")
 def video_feed():
     return StreamingResponse(gen_frames(),
@@ -174,14 +162,12 @@ class ChatRequest(BaseModel):
 
 @app.post("/chat")
 async def chat_endpoint(req: ChatRequest):
-    """RAG chatbot — uses live session data + local knowledge base + Mistral."""
     print(f"[Chat] Question: {req.question}")
     response = rag_chat(req.question, latest)
     print(f"[Chat] Response: {response[:80]}...")
     return {"response": response}
 
 
-# ── Start ─────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     print("="*50)
     print("  FocusGuard Backend")

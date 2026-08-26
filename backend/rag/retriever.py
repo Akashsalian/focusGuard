@@ -1,9 +1,3 @@
-"""
-FocusGuard — RAG Retriever
-============================
-Searches ChromaDB using built-in embeddings (no internet needed).
-"""
-
 import chromadb
 from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
 from pathlib import Path

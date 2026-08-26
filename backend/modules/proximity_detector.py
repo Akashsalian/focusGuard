@@ -28,9 +28,6 @@ class ProximityDetector:
             print(f"[ProximityDetector] Load error: {e}")
 
     def predict(self, landmarks_list) -> dict:
-        """
-        landmarks_list: flat list of landmark objects with .x .y .z
-        """
         if not self.ready:
             return self._result("unknown", 0.0)
         if landmarks_list is None:
@@ -40,7 +37,6 @@ class ProximityDetector:
         for lm in landmarks_list:
             coords.extend([lm.x, lm.y, lm.z])
 
-        # Pad or trim to match training feature count
         expected = self.n_features
         if len(coords) < expected:
             coords += [0.0] * (expected - len(coords))

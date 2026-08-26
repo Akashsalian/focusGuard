@@ -3,16 +3,13 @@ import csv
 import mediapipe as mp
 from pathlib import Path
 
-# ── Paths ─────────────────────────────────────────────────────────────────────
 DATASET_DIR = Path(__file__).parent.parent / "data" / "dataset"
 OUTPUT_CSV  = Path(__file__).parent.parent / "data" / "landmarks.csv"
 IMG_EXTS    = {".jpg", ".jpeg", ".png", ".webp"}
 LABELS      = ["normal_distance", "too_close"]
 
-# ── MediaPipe (works with both old and new API) ───────────────────────────────
 def _make_face_mesh():
     try:
-        # New mediapipe API (0.10.30+)
         BaseOptions     = mp.tasks.BaseOptions
         FaceLandmarker  = mp.tasks.vision.FaceLandmarker
         FaceLandmarkerOptions = mp.tasks.vision.FaceLandmarkerOptions
@@ -25,7 +22,6 @@ def _make_face_mesh():
         )
         return FaceLandmarker.create_from_options(options), "new"
     except Exception:
-        # Fallback to legacy API
         solutions = getattr(mp, "solutions", None)
         if solutions:
             fm = solutions.face_mesh.FaceMesh(
@@ -39,7 +35,6 @@ def _make_face_mesh():
 
 
 def _download_model():
-    """Download the face_landmarker.task model file if not present."""
     import urllib.request
     model_path = Path(__file__).parent / "face_landmarker.task"
     if not model_path.exists():
@@ -56,10 +51,9 @@ def _download_model():
 face_mesh, API_MODE = _make_face_mesh()
 print(f"  MediaPipe API mode: {API_MODE}")
 
-# ── CSV Header: label + 1404 landmark values (468 × x,y,z) ───────────────────
 HEADER = ["label"] + [
     f"{axis}{i}"
-    for i in range(478)   # new API has 478 landmarks
+    for i in range(478)
     for axis in ("x", "y", "z")
 ]
 

@@ -9,7 +9,6 @@
 </head>
 <body>
 
-  <!-- HEADER -->
   <header>
     <div class="brand">
       <span class="brand-icon">👁</span>
@@ -21,17 +20,14 @@
     </div>
   </header>
 
-  <!-- WARNING BANNER -->
   <div class="banner hidden" id="banner">
     <span class="banner-icon" id="bannerIcon">⚠️</span>
     <span class="banner-msg"  id="bannerMsg"></span>
     <button class="banner-close" onclick="closeBanner()">✕</button>
   </div>
 
-  <!-- MAIN -->
   <main>
 
-    <!-- LEFT COLUMN: webcam -->
     <div class="col-left">
       <div class="cam-box" id="camBox">
         <img id="camImg" src="http://localhost:8000/video_feed" alt="Webcam"/>
@@ -40,10 +36,8 @@
       <p class="cam-hint">Live camera feed with face tracking</p>
     </div>
 
-    <!-- RIGHT COLUMN: stats -->
     <div class="col-right">
 
-      <!-- Distance Card (main focus) -->
       <div class="card card-distance" id="distanceCard">
         <div class="card-top">
           <span class="card-eyebrow">Proximity Detection</span>
@@ -53,7 +47,6 @@
         <div class="dist-msg"   id="distMsg">Start the backend to begin monitoring.</div>
       </div>
 
-      <!-- 3 mini cards -->
       <div class="mini-grid">
 
         <div class="card mini">
@@ -76,7 +69,6 @@
 
       </div>
 
-      <!-- Distance chart -->
       <div class="card chart-card">
         <div class="chart-title">Distance History <span class="chart-sub">(last 5 min)</span></div>
         <canvas id="distChart"></canvas>
@@ -85,7 +77,6 @@
     </div>
   </main>
 
-  <!-- CHAT PANEL -->
   <section class="chat-section">
     <div class="chat-header">
       <span class="chat-title">🤖 Wellness Assistant</span>

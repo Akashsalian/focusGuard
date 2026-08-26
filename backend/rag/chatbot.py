@@ -1,14 +1,3 @@
-"""
-FocusGuard — RAG Chatbot
-==========================
-Combines:
-  1. User's question
-  2. Live session data (blink rate, screen time, proximity alerts)
-  3. Retrieved knowledge base chunks
-  → Sends to local Mistral via Ollama
-  → Returns personalized health advice
-"""
-
 import ollama
 from pathlib import Path
 import sys
@@ -33,9 +22,6 @@ Always prioritize the most urgent issue shown in their live data."""
 
 
 def build_prompt(question: str, session_data: dict, chunks: list) -> str:
-    """Build the full prompt combining session data + retrieved chunks + question."""
-
-    # Format live session data
     proximity  = session_data.get("proximity", {})
     blink      = session_data.get("blink", {})
     session    = session_data.get("session", {})
@@ -53,7 +39,6 @@ LIVE SESSION DATA (right now):
 - Total breaks taken: {session.get('break_count', 0)}
 """
 
-    # Format retrieved knowledge
     knowledge = "\n\n---\n\n".join(chunks) if chunks else "No relevant knowledge found."
 
     prompt = f"""KNOWLEDGE BASE:
@@ -69,17 +54,10 @@ Give personalized advice based on both their live data and the knowledge above."
 
 
 def chat(question: str, session_data: dict) -> str:
-    """
-    Main chat function.
-    Returns the assistant's response as a string.
-    """
-    # 1. Retrieve relevant chunks
     chunks = retriever.search(question, top_k=3)
 
-    # 2. Build prompt
     prompt = build_prompt(question, session_data, chunks)
 
-    # 3. Call local Mistral via Ollama
     try:
         response = ollama.chat(
             model="llama3.2:3b",
